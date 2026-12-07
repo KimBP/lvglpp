@@ -10,6 +10,8 @@
 
 #if LV_USE_MENU
 
+// lv_menu is deprecated in LVGL, but still wrapped here
+LV_DEPRECATIONS_IGNORE_BEGIN
 namespace lvgl::widgets {
 
     using namespace lvgl::core;
@@ -142,4 +144,5 @@ namespace lvgl::widgets {
     };
 
 }
+LV_DEPRECATIONS_IGNORE_END
 #endif // LV_USE_MENU

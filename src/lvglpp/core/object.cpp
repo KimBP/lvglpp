@@ -28,6 +28,8 @@ namespace lvgl::core {
         if (!this->is_valid()) this->lv_obj.release();
     }
 
+    // Generic flag API is deprecated in LVGL (per-flag setters), but kept in lvglpp
+    LV_DEPRECATIONS_IGNORE_BEGIN
     void Object::add_flag(lv_obj_flag_t f) {
         lv_obj_add_flag(this->raw_ptr(), f);
     }
@@ -43,6 +45,8 @@ namespace lvgl::core {
     bool Object::has_flag_any(lv_obj_flag_t f) const {
         return lv_obj_has_flag_any(this->raw_ptr(), f);
     }
+
+    LV_DEPRECATIONS_IGNORE_END
 
     void Object::add_state(lv_state_t state) {
         lv_obj_add_state(this->raw_ptr(), state);
