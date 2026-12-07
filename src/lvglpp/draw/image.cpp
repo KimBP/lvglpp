@@ -55,17 +55,17 @@ namespace lvgl::draw {
     }
 
     ImageDescriptor::ImageDescriptor() {
-        this->lv_obj = LvPointer<lv_image_dsc_t, lv_image_buf_free>(lv_cls_alloc<lv_image_dsc_t>());
+        this->lv_obj = LvPointer<lv_image_dsc_t, image_dsc_free>(lv_cls_alloc<lv_image_dsc_t>());
     }
 
     ImageDescriptor::ImageDescriptor(lv_coord_t w, lv_coord_t h, lv_color_format_t cf) {
         this->lv_obj =
-            LvPointer<lv_image_dsc_t, lv_image_buf_free>(static_cast<lv_image_dsc_t*>(
+            LvPointer<lv_image_dsc_t, image_dsc_free>(static_cast<lv_image_dsc_t*>(
                 static_cast<void*>(lv_draw_buf_create(w, h, cf, 0))));
     }
 
     ImageDescriptor::ImageDescriptor(const lv_img_dsc_t * dsc) {
-        this->lv_obj = LvPointer<lv_image_dsc_t, lv_image_buf_free>(lv_cls_alloc<lv_image_dsc_t>());
+        this->lv_obj = LvPointer<lv_image_dsc_t, image_dsc_free>(lv_cls_alloc<lv_image_dsc_t>());
         lv_memcpy(this->raw_ptr(), dsc, sizeof(lv_image_dsc_t));
     }
 
@@ -89,11 +89,11 @@ namespace lvgl::draw {
 
     void ImageDescriptor::set_palette(uint8_t id, lv_color_t c) {
         lv_color32_t c32{.blue = c.blue, .green = c.green, .red = c.red, .alpha = 255};
-        lv_image_buf_set_palette(this->raw_ptr(), id, c32);
+        lv_draw_buf_set_palette(reinterpret_cast<lv_draw_buf_t*>(this->raw_ptr()), id, c32);
     }
 
     void ImageDescriptor::set_palette(uint8_t id, lv_color32_t c) {
-        lv_image_buf_set_palette(this->raw_ptr(), id, c);
+        lv_draw_buf_set_palette(reinterpret_cast<lv_draw_buf_t*>(this->raw_ptr()), id, c);
     }
 
 #ifdef MISSING_PORT
