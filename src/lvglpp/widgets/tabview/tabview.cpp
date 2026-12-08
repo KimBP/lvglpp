@@ -10,20 +10,20 @@
 namespace lvgl::widgets {
 
     Tabview::Tabview() {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_tabview_create(nullptr));
+        this->set_obj(lv_tabview_create(nullptr));
     }
 
     Tabview::Tabview(Object & parent) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_tabview_create(parent.raw_ptr()));
+        this->set_obj(lv_tabview_create(parent.raw_ptr()));
     }
 
     Tabview::Tabview(lv_dir_t tab_pos, lv_coord_t tab_size) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_tabview_create(nullptr));
+        this->set_obj(lv_tabview_create(nullptr));
         this->initialize(tab_pos, tab_size);
     }
 
     Tabview::Tabview(Object & parent, lv_dir_t tab_pos, lv_coord_t tab_size) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_tabview_create(parent.raw_ptr()));
+        this->set_obj(lv_tabview_create(parent.raw_ptr()));
         this->initialize(tab_pos, tab_size);
     }
 

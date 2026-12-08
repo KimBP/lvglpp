@@ -50,12 +50,51 @@ namespace lvgl::core {
         using EventCb = void(*)(Event & e);
 
     public:
-        using PointerWrapper::PointerWrapper;
+        /** \fn Object()
+         *  \brief Default constructor. Wraps no object.
+         */
+        Object() = default;
+
+        /** \fn Object(lv_obj_t * obj, bool owns_ptr=true)
+         *  \brief Wraps an existing object.
+         *  \param obj: object to wrap.
+         *  \param owns_ptr: if true, the object is deleted with the wrapper,
+         *  unless LVGL has deleted it already.
+         */
+        Object(lv_obj_t * obj, bool owns_ptr=true);
 
         /** \fn ~Object()
-         *  \brief Destructor.
+         *  \brief Destructor. Deletes an owned object if LVGL has not
+         *  deleted it already.
          */
         ~Object();
+
+        /** \fn lv_obj_t * release_ptr()
+         *  \brief Releases the object without deleting it. After this, the
+         *  instance wraps no object and must not be used.
+         *  \returns the released object.
+         */
+        lv_obj_t * release_ptr();
+
+    protected:
+        /** \fn void set_obj(lv_obj_t * obj)
+         *  \brief Takes ownership of a newly created object. Any object
+         *  owned before is deleted.
+         *  \param obj: object to own.
+         */
+        void set_obj(lv_obj_t * obj);
+
+    private:
+        /* An owned object can be deleted by LVGL behind the wrapper's back,
+         * e.g. together with its parent. A LV_EVENT_DELETE callback then
+         * drops the pointer, so the wrapper does not delete it again.
+         * The callback is registered exactly while the wrapper owns an
+         * object, i.e. while owns_ptr is set and the pointer is not null. */
+        static void delete_cb(lv_event_t * e);
+        void track();
+        void untrack();
+
+    public:
 
         /** \fn void add_flag(lv_obj_flag_t f)
          *  \brief Sets given flag.
@@ -175,12 +214,6 @@ namespace lvgl::core {
          *  \returns LVGL class of object.
          */
         const lv_obj_class_t * get_class() const;
-
-        /** \fn bool is_valid() const
-         *  \brief Checks if object is valid (=not destroyed).
-         *  \returns true if object is valid, false otherwise.
-         */
-        bool is_valid() const;
 
         /** \fn lv_coord_t dpx(lv_coord_t n) const
          *  \brief Scales the given number of pixels relative to a 160dpi display.
@@ -2586,7 +2619,7 @@ namespace lvgl::core {
          *  \brief Initialize object.
          */
         virtual void initialize() {
-            this->lv_obj = LvPointerType(lv_allocator(nullptr));
+            this->set_obj(lv_allocator(nullptr));
         }
 
         /** \fn void initialize(Object & parent)
@@ -2594,7 +2627,7 @@ namespace lvgl::core {
          *  \param parent: parent LVGL object.
          */
         virtual void initialize(Object & parent) {
-            this->lv_obj = LvPointerType(lv_allocator(parent.raw_ptr()));
+            this->set_obj(lv_allocator(parent.raw_ptr()));
         }
     
         /** \fn void initialize(const Object & parent)
@@ -2602,8 +2635,7 @@ namespace lvgl::core {
          *  \param parent: parent LVGL object.
          */
         virtual void initialize(const Object & parent) {
-            this->lv_obj = LvPointerType(
-                lv_allocator(const_cast<lv_cls_ptr>(parent.raw_ptr())));
+            this->set_obj(lv_allocator(const_cast<lv_cls_ptr>(parent.raw_ptr())));
         }
 
     public:

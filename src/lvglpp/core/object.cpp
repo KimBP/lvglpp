@@ -9,7 +9,6 @@
 #include "theme.h"
 #include "group.h"
 #include "core/lv_obj_draw_private.h"
-#include "display/lv_display_private.h"
 #include "../misc/style.h"
 #include "../misc/area.h"
 #include "../misc/color.h"
@@ -23,33 +22,43 @@ namespace lvgl::core {
     using namespace lvgl::misc;
     using namespace lvgl::draw;
 
-    /* LVGL >= 9.5 implements lv_obj_is_valid() by walking obj->parent, i.e. it
-     * dereferences obj. lvglpp must be able to test pointers to objects LVGL may
-     * already have deleted, so keep the old behaviour: search the widget trees
-     * of all displays for the pointer without touching the object itself. */
-    static bool obj_valid_child(const lv_obj_t * parent, const lv_obj_t * obj_to_find) {
-        uint32_t child_cnt = parent->spec_attr ? parent->spec_attr->child_cnt : 0;
-        for (uint32_t i = 0; i < child_cnt; i++) {
-            const lv_obj_t * child = parent->spec_attr->children[i];
-            if (child == obj_to_find || obj_valid_child(child, obj_to_find)) return true;
-        }
-        return false;
-    }
-
-    static bool obj_is_valid(const lv_obj_t * obj) {
-        if (obj == nullptr) return false;
-        for (lv_display_t * disp = lv_display_get_next(nullptr); disp; disp = lv_display_get_next(disp)) {
-            for (uint32_t i = 0; i < disp->screen_cnt; i++) {
-                if (disp->screens[i] == obj || obj_valid_child(disp->screens[i], obj)) return true;
-            }
-        }
-        return false;
+    Object::Object(lv_obj_t * obj, bool owns_ptr) : PointerWrapper(obj, owns_ptr) {
+        this->track();
     }
 
     Object::~Object() {
-        // if lv_obj is invalid, this means it has already been deleted
-        // by a LVGL function; it cannot be deleted again.
-        if (!this->is_valid()) this->lv_obj.release();
+        this->untrack();
+        // An owned object still set here is alive and gets deleted by the
+        // base class; a deleted one was dropped by delete_cb()
+    }
+
+    lv_obj_t * Object::release_ptr() {
+        this->untrack();
+        return this->lv_obj.release();
+    }
+
+    void Object::set_obj(lv_obj_t * obj) {
+        this->untrack();
+        this->lv_obj.reset(obj);
+        this->owns_ptr = true;
+        this->track();
+    }
+
+    void Object::delete_cb(lv_event_t * e) {
+        auto * self = static_cast<Object *>(lv_event_get_user_data(e));
+        self->lv_obj.release();
+    }
+
+    void Object::track() {
+        if (this->owns_ptr && this->lv_obj) {
+            lv_obj_add_event_cb(this->lv_obj.get(), delete_cb, LV_EVENT_DELETE, this);
+        }
+    }
+
+    void Object::untrack() {
+        if (this->owns_ptr && this->lv_obj) {
+            lv_obj_remove_event_cb_with_user_data(this->lv_obj.get(), delete_cb, this);
+        }
     }
 
     // Generic flag API is deprecated in LVGL (per-flag setters), but kept in lvglpp
@@ -119,10 +128,6 @@ namespace lvgl::core {
 
     const lv_obj_class_t * Object::get_class() const {
         return lv_obj_get_class(this->raw_ptr());
-    }
-
-    bool Object::is_valid() const {
-        return obj_is_valid(this->raw_ptr());
     }
 
     lv_coord_t Object::dpx(lv_coord_t n) const {

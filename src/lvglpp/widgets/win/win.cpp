@@ -22,10 +22,10 @@ namespace lvgl::widgets {
     }
 
     void Window::initialize() {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_win_create(nullptr));
+        this->set_obj(lv_win_create(nullptr));
     }
     void Window::initialize(Object & parent) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_win_create(parent.raw_ptr()));
+        this->set_obj(lv_win_create(parent.raw_ptr()));
     }
 
     Object Window::add_title(const std::string & txt) {

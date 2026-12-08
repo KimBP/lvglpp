@@ -18,10 +18,10 @@ namespace lvgl::widgets {
     }
 
     void Switch::initialize() {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_switch_create(nullptr));
+        this->set_obj(lv_switch_create(nullptr));
     }
     void Switch::initialize(Object & parent) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_switch_create(parent.raw_ptr()));
+        this->set_obj(lv_switch_create(parent.raw_ptr()));
     }
 
 }
