@@ -10,20 +10,20 @@
 namespace lvgl::widgets {
 
     Spinner::Spinner() {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_spinner_create(nullptr));
+        this->set_obj(lv_spinner_create(nullptr));
     }
 
     Spinner::Spinner(Object & parent) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_spinner_create(parent.raw_ptr()));
+        this->set_obj(lv_spinner_create(parent.raw_ptr()));
     }
 
     Spinner::Spinner(uint32_t time, uint32_t arc_length) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_spinner_create(nullptr));
+        this->set_obj(lv_spinner_create(nullptr));
         set_anim_params(time, arc_length);
     }
 
     Spinner::Spinner(Object & parent, uint32_t time, uint32_t arc_length) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_spinner_create(parent.raw_ptr()));
+        this->set_obj(lv_spinner_create(parent.raw_ptr()));
         set_anim_params(time, arc_length);
     }
 

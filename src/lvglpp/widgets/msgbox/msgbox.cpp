@@ -10,18 +10,18 @@
 namespace lvgl::widgets {
 
     MessageBox::MessageBox() {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_msgbox_create(nullptr));
+        this->set_obj(lv_msgbox_create(nullptr));
     }
 
     MessageBox::MessageBox(Object & parent) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_msgbox_create(parent.raw_ptr()));
+        this->set_obj(lv_msgbox_create(parent.raw_ptr()));
     }
 
     MessageBox::MessageBox(const std::string & title, const std::string & txt,
                            const std::vector<std::string> & btn_txts,
                            bool add_close_btn)
                            {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_msgbox_create(nullptr));
+        this->set_obj(lv_msgbox_create(nullptr));
         this->initialize(title, txt, btn_txts, add_close_btn);
     }
 
@@ -29,12 +29,12 @@ namespace lvgl::widgets {
                            const std::vector<std::string> & btn_txts,
                            bool add_close_btn)
                            {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_msgbox_create(parent.raw_ptr()));
+        this->set_obj(lv_msgbox_create(parent.raw_ptr()));
         this->initialize(title, txt, btn_txts, add_close_btn);
     }
 
     MessageBox::MessageBox(const std::string & title, const std::string & txt) {
-        this->lv_obj = LvPointer<lv_obj_t, lv_obj_del>(lv_msgbox_create(nullptr));
+        this->set_obj(lv_msgbox_create(nullptr));
 
         add_title(title);
         add_text(txt);
