@@ -50,12 +50,51 @@ namespace lvgl::core {
         using EventCb = void(*)(Event & e);
 
     public:
-        using PointerWrapper::PointerWrapper;
+        /** \fn Object()
+         *  \brief Default constructor. Wraps no object.
+         */
+        Object() = default;
+
+        /** \fn Object(lv_obj_t * obj, bool owns_ptr=true)
+         *  \brief Wraps an existing object.
+         *  \param obj: object to wrap.
+         *  \param owns_ptr: if true, the object is deleted with the wrapper,
+         *  unless LVGL has deleted it already.
+         */
+        Object(lv_obj_t * obj, bool owns_ptr=true);
 
         /** \fn ~Object()
-         *  \brief Destructor.
+         *  \brief Destructor. Deletes an owned object if LVGL has not
+         *  deleted it already.
          */
         ~Object();
+
+        /** \fn lv_obj_t * release_ptr()
+         *  \brief Releases the object without deleting it. After this, the
+         *  instance wraps no object and must not be used.
+         *  \returns the released object.
+         */
+        lv_obj_t * release_ptr();
+
+    protected:
+        /** \fn void set_obj(lv_obj_t * obj)
+         *  \brief Takes ownership of a newly created object. Any object
+         *  owned before is deleted.
+         *  \param obj: object to own.
+         */
+        void set_obj(lv_obj_t * obj);
+
+    private:
+        /* An owned object can be deleted by LVGL behind the wrapper's back,
+         * e.g. together with its parent. A LV_EVENT_DELETE callback then
+         * drops the pointer, so the wrapper does not delete it again.
+         * The callback is registered exactly while the wrapper owns an
+         * object, i.e. while owns_ptr is set and the pointer is not null. */
+        static void delete_cb(lv_event_t * e);
+        void track();
+        void untrack();
+
+    public:
 
         /** \fn void add_flag(lv_obj_flag_t f)
          *  \brief Sets given flag.
