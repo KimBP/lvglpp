@@ -215,12 +215,6 @@ namespace lvgl::core {
          */
         const lv_obj_class_t * get_class() const;
 
-        /** \fn bool is_valid() const
-         *  \brief Checks if object is valid (=not destroyed).
-         *  \returns true if object is valid, false otherwise.
-         */
-        bool is_valid() const;
-
         /** \fn lv_coord_t dpx(lv_coord_t n) const
          *  \brief Scales the given number of pixels relative to a 160dpi display.
          *  \returns the scaled pixel size, as n*current_dpi/160.
@@ -2625,7 +2619,7 @@ namespace lvgl::core {
          *  \brief Initialize object.
          */
         virtual void initialize() {
-            this->lv_obj = LvPointerType(lv_allocator(nullptr));
+            this->set_obj(lv_allocator(nullptr));
         }
 
         /** \fn void initialize(Object & parent)
@@ -2633,7 +2627,7 @@ namespace lvgl::core {
          *  \param parent: parent LVGL object.
          */
         virtual void initialize(Object & parent) {
-            this->lv_obj = LvPointerType(lv_allocator(parent.raw_ptr()));
+            this->set_obj(lv_allocator(parent.raw_ptr()));
         }
     
         /** \fn void initialize(const Object & parent)
@@ -2641,8 +2635,7 @@ namespace lvgl::core {
          *  \param parent: parent LVGL object.
          */
         virtual void initialize(const Object & parent) {
-            this->lv_obj = LvPointerType(
-                lv_allocator(const_cast<lv_cls_ptr>(parent.raw_ptr())));
+            this->set_obj(lv_allocator(const_cast<lv_cls_ptr>(parent.raw_ptr())));
         }
 
     public:
