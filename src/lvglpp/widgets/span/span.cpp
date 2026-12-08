@@ -43,7 +43,7 @@ namespace lvgl::widgets {
     }
 
     void SpanGroup::set_align(lv_text_align_t align) {
-        lv_spangroup_set_align(this->raw_ptr(), align);
+        lv_obj_set_style_text_align(this->raw_ptr(), align, LV_PART_MAIN);
     }
 
     void SpanGroup::set_overflow(lv_span_overflow_t overflow) {
@@ -55,7 +55,9 @@ namespace lvgl::widgets {
     }
 
     void SpanGroup::set_mode(lv_span_mode_t mode) {
+        LV_DEPRECATIONS_IGNORE_BEGIN
         lv_spangroup_set_mode(this->raw_ptr(), mode);
+        LV_DEPRECATIONS_IGNORE_END
     }
 
     void SpanGroup::set_max_lines(int32_t lines) {

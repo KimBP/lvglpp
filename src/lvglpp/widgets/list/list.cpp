@@ -11,6 +11,8 @@
 #include "../button/button.h"
 #include "../../draw/image.h"
 
+// lv_list is deprecated in LVGL, but still wrapped here
+LV_DEPRECATIONS_IGNORE_BEGIN
 namespace lvgl::widgets {
 
     Label List::add_text(const std::string & txt) {
@@ -35,4 +37,5 @@ namespace lvgl::widgets {
     }
 
 }
+LV_DEPRECATIONS_IGNORE_END
 #endif // LV_USE_LIST

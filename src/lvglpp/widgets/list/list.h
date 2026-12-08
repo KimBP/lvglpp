@@ -10,6 +10,8 @@
 
 #if LV_USE_LIST
 
+// lv_list is deprecated in LVGL, but still wrapped here
+LV_DEPRECATIONS_IGNORE_BEGIN
 namespace lvgl::widgets {
 
     using namespace lvgl::core;
@@ -62,4 +64,5 @@ namespace lvgl::widgets {
     };
 
 }
+LV_DEPRECATIONS_IGNORE_END
 #endif // LV_USE_LIST

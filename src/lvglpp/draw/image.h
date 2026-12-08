@@ -6,7 +6,7 @@
  *  License: MIT
  */
 #pragma once
-#include "draw/lv_image_decoder_private.h"
+#include "image/lv_image_decoder_private.h"
 #include "../misc/color.h"
 #include "../misc/area.h"
 #include "../lv_wrapper.h"
@@ -18,6 +18,16 @@ namespace lvgl::draw {
 
     class ImageDescriptor;
     class ImageHeader;
+
+    /** \fn image_dsc_free(lv_image_dsc_t * dsc)
+     *  \brief Frees an image descriptor and its data. Same behaviour as
+     *  the deprecated lv_image_buf_free().
+     */
+    inline void image_dsc_free(lv_image_dsc_t * dsc) {
+        if (dsc == NULL) return;
+        if (dsc->data != NULL) lv_free((void *)dsc->data);
+        lv_free((void *)dsc);
+    }
 
     /** \class ImageDecoder
      *  \brief Wraps a lv_image_decoder_dsc_t object. This is a base class to decode
@@ -153,7 +163,7 @@ namespace lvgl::draw {
     /** \class ImageDescriptor
      *  \brief Wraps a lv_image_decoder_dsc_t object.
      */
-    class ImageDescriptor : public PointerWrapper<lv_image_dsc_t, lv_image_buf_free> {
+    class ImageDescriptor : public PointerWrapper<lv_image_dsc_t, image_dsc_free> {
     public:
         using PointerWrapper::PointerWrapper;
 

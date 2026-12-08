@@ -9,6 +9,7 @@
 #include "theme.h"
 #include "group.h"
 #include "core/lv_obj_draw_private.h"
+#include "display/lv_display_private.h"
 #include "../misc/style.h"
 #include "../misc/area.h"
 #include "../misc/color.h"
@@ -22,12 +23,37 @@ namespace lvgl::core {
     using namespace lvgl::misc;
     using namespace lvgl::draw;
 
+    /* LVGL >= 9.5 implements lv_obj_is_valid() by walking obj->parent, i.e. it
+     * dereferences obj. lvglpp must be able to test pointers to objects LVGL may
+     * already have deleted, so keep the old behaviour: search the widget trees
+     * of all displays for the pointer without touching the object itself. */
+    static bool obj_valid_child(const lv_obj_t * parent, const lv_obj_t * obj_to_find) {
+        uint32_t child_cnt = parent->spec_attr ? parent->spec_attr->child_cnt : 0;
+        for (uint32_t i = 0; i < child_cnt; i++) {
+            const lv_obj_t * child = parent->spec_attr->children[i];
+            if (child == obj_to_find || obj_valid_child(child, obj_to_find)) return true;
+        }
+        return false;
+    }
+
+    static bool obj_is_valid(const lv_obj_t * obj) {
+        if (obj == nullptr) return false;
+        for (lv_display_t * disp = lv_display_get_next(nullptr); disp; disp = lv_display_get_next(disp)) {
+            for (uint32_t i = 0; i < disp->screen_cnt; i++) {
+                if (disp->screens[i] == obj || obj_valid_child(disp->screens[i], obj)) return true;
+            }
+        }
+        return false;
+    }
+
     Object::~Object() {
         // if lv_obj is invalid, this means it has already been deleted
         // by a LVGL function; it cannot be deleted again.
         if (!this->is_valid()) this->lv_obj.release();
     }
 
+    // Generic flag API is deprecated in LVGL (per-flag setters), but kept in lvglpp
+    LV_DEPRECATIONS_IGNORE_BEGIN
     void Object::add_flag(lv_obj_flag_t f) {
         lv_obj_add_flag(this->raw_ptr(), f);
     }
@@ -43,6 +69,8 @@ namespace lvgl::core {
     bool Object::has_flag_any(lv_obj_flag_t f) const {
         return lv_obj_has_flag_any(this->raw_ptr(), f);
     }
+
+    LV_DEPRECATIONS_IGNORE_END
 
     void Object::add_state(lv_state_t state) {
         lv_obj_add_state(this->raw_ptr(), state);
@@ -94,7 +122,7 @@ namespace lvgl::core {
     }
 
     bool Object::is_valid() const {
-        return lv_obj_is_valid(this->raw_ptr());
+        return obj_is_valid(this->raw_ptr());
     }
 
     lv_coord_t Object::dpx(lv_coord_t n) const {

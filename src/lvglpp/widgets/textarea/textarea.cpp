@@ -77,7 +77,7 @@ namespace lvgl::widgets {
     }
 
     void TextArea::set_align(lv_text_align_t align) {
-        lv_textarea_set_align(this->raw_ptr(), align);
+        lv_obj_set_style_text_align(this->raw_ptr(), align, 0);
     }
 
     
