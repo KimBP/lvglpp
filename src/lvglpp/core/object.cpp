@@ -14,6 +14,8 @@
 #include "../misc/color.h"
 #include "../draw/desc.h"
 #include "../draw/image.h"
+
+#include <type_traits>
 #include "../draw/draw_buf.h"
 #include "../font/font.h"
 
@@ -409,12 +411,8 @@ namespace lvgl::core {
     }
 
     void Object::add_event_cb(EventCb event_cb, lv_event_code_t filter) {
-        auto f = [](lv_event_t * e) {
-            auto cb = reinterpret_cast<EventCb>(lv_event_get_user_data(e));
-            auto evt = Event(e);
-            cb(evt);
-        };
-        lv_obj_add_event_cb(this->raw_ptr(), f, filter, reinterpret_cast<void*>(event_cb));
+        static_assert(std::is_same_v<EventCb, Event::Cb>);
+        lv_obj_add_event_cb(this->raw_ptr(), Event::dispatch, filter, reinterpret_cast<void*>(event_cb));
     }
 
     void Object::add_event_cb(lv_event_cb_t event_cb, lv_event_code_t filter, void * user_data) {
