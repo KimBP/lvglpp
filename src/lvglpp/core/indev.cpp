@@ -55,6 +55,21 @@ namespace lvgl::core {
         lv_indev_wait_release(this->raw_ptr());
     }
 
+    void InputDevice::add_event_cb(Event::Cb event_cb, lv_event_code_t filter) {
+        lv_indev_add_event_cb(this->raw_ptr(), Event::dispatch, filter, reinterpret_cast<void*>(event_cb));
+    }
+
+    void InputDevice::add_event_cb(lv_event_cb_t event_cb, lv_event_code_t filter, void * user_data) {
+        lv_indev_add_event_cb(this->raw_ptr(), event_cb, filter, user_data);
+    }
+
+    void InputDevice::for_each(const std::function<void(InputDevice &)> & fn) {
+        for (auto * indev = lv_indev_get_next(nullptr); indev; indev = lv_indev_get_next(indev)) {
+            InputDevice dev(indev, false);
+            fn(dev);
+        }
+    }
+
 
     PointerInputDevice::PointerInputDevice() {
         this->set_type(LV_INDEV_TYPE_POINTER);

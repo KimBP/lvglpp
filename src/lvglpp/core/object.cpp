@@ -14,6 +14,8 @@
 #include "../misc/color.h"
 #include "../draw/desc.h"
 #include "../draw/image.h"
+
+#include <type_traits>
 #include "../draw/draw_buf.h"
 #include "../font/font.h"
 
@@ -61,26 +63,6 @@ namespace lvgl::core {
         }
     }
 
-    // Generic flag API is deprecated in LVGL (per-flag setters), but kept in lvglpp
-    LV_DEPRECATIONS_IGNORE_BEGIN
-    void Object::add_flag(lv_obj_flag_t f) {
-        lv_obj_add_flag(this->raw_ptr(), f);
-    }
-
-    void Object::clear_flag(lv_obj_flag_t f) {
-        lv_obj_remove_flag(this->raw_ptr(), f);
-    }
-
-    bool Object::has_flag(lv_obj_flag_t f) const {
-        return lv_obj_has_flag(this->raw_ptr(), f);
-    }
-
-    bool Object::has_flag_any(lv_obj_flag_t f) const {
-        return lv_obj_has_flag_any(this->raw_ptr(), f);
-    }
-
-    LV_DEPRECATIONS_IGNORE_END
-
     void Object::add_state(lv_state_t state) {
         lv_obj_add_state(this->raw_ptr(), state);
     }
@@ -95,6 +77,256 @@ namespace lvgl::core {
 
     bool Object::has_state(lv_state_t state) const {
         return lv_obj_has_state(this->raw_ptr(), state);
+    }
+
+    void Object::set_hidden(bool en) {
+        lv_obj_set_hidden(this->raw_ptr(), en);
+    }
+    bool Object::is_hidden() const {
+        return lv_obj_is_hidden(this->raw_ptr());
+    }
+
+    void Object::set_clickable(bool en) {
+        lv_obj_set_clickable(this->raw_ptr(), en);
+    }
+    bool Object::is_clickable() const {
+        return lv_obj_is_clickable(this->raw_ptr());
+    }
+
+    void Object::set_click_focusable(bool en) {
+        lv_obj_set_click_focusable(this->raw_ptr(), en);
+    }
+    bool Object::is_click_focusable() const {
+        return lv_obj_is_click_focusable(this->raw_ptr());
+    }
+
+    void Object::set_checkable(bool en) {
+        lv_obj_set_checkable(this->raw_ptr(), en);
+    }
+    bool Object::is_checkable() const {
+        return lv_obj_is_checkable(this->raw_ptr());
+    }
+
+    void Object::set_scrollable(bool en) {
+        lv_obj_set_scrollable(this->raw_ptr(), en);
+    }
+    bool Object::is_scrollable() const {
+        return lv_obj_is_scrollable(this->raw_ptr());
+    }
+
+    void Object::set_scroll_elastic(bool en) {
+        lv_obj_set_scroll_elastic(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_elastic() const {
+        return lv_obj_is_scroll_elastic(this->raw_ptr());
+    }
+
+    void Object::set_scroll_momentum(bool en) {
+        lv_obj_set_scroll_momentum(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_momentum() const {
+        return lv_obj_is_scroll_momentum(this->raw_ptr());
+    }
+
+    void Object::set_scroll_one(bool en) {
+        lv_obj_set_scroll_one(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_one() const {
+        return lv_obj_is_scroll_one(this->raw_ptr());
+    }
+
+    void Object::set_scroll_chain(bool en) {
+        lv_obj_set_scroll_chain(this->raw_ptr(), en);
+    }
+
+    void Object::set_scroll_chain_hor(bool en) {
+        lv_obj_set_scroll_chain_hor(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_chain_hor() const {
+        return lv_obj_is_scroll_chain_hor(this->raw_ptr());
+    }
+
+    void Object::set_scroll_chain_ver(bool en) {
+        lv_obj_set_scroll_chain_ver(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_chain_ver() const {
+        return lv_obj_is_scroll_chain_ver(this->raw_ptr());
+    }
+
+    void Object::set_scroll_on_focus(bool en) {
+        lv_obj_set_scroll_on_focus(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_on_focus() const {
+        return lv_obj_is_scroll_on_focus(this->raw_ptr());
+    }
+
+    void Object::set_scroll_with_arrow(bool en) {
+        lv_obj_set_scroll_with_arrow(this->raw_ptr(), en);
+    }
+    bool Object::is_scroll_with_arrow() const {
+        return lv_obj_is_scroll_with_arrow(this->raw_ptr());
+    }
+
+    void Object::set_snappable(bool en) {
+        lv_obj_set_snappable(this->raw_ptr(), en);
+    }
+    bool Object::is_snappable() const {
+        return lv_obj_is_snappable(this->raw_ptr());
+    }
+
+    void Object::set_press_lock(bool en) {
+        lv_obj_set_press_lock(this->raw_ptr(), en);
+    }
+    bool Object::is_press_lock() const {
+        return lv_obj_is_press_lock(this->raw_ptr());
+    }
+
+    void Object::set_event_bubble(bool en) {
+        lv_obj_set_event_bubble(this->raw_ptr(), en);
+    }
+    bool Object::is_event_bubble() const {
+        return lv_obj_is_event_bubble(this->raw_ptr());
+    }
+
+    void Object::set_gesture_bubble(bool en) {
+        lv_obj_set_gesture_bubble(this->raw_ptr(), en);
+    }
+    bool Object::is_gesture_bubble() const {
+        return lv_obj_is_gesture_bubble(this->raw_ptr());
+    }
+
+    void Object::set_adv_hittest(bool en) {
+        lv_obj_set_adv_hittest(this->raw_ptr(), en);
+    }
+    bool Object::is_adv_hittest() const {
+        return lv_obj_is_adv_hittest(this->raw_ptr());
+    }
+
+    void Object::set_ignore_layout(bool en) {
+        lv_obj_set_ignore_layout(this->raw_ptr(), en);
+    }
+    bool Object::is_ignore_layout() const {
+        return lv_obj_is_ignore_layout(this->raw_ptr());
+    }
+
+    void Object::set_floating(bool en) {
+        lv_obj_set_floating(this->raw_ptr(), en);
+    }
+    bool Object::is_floating() const {
+        return lv_obj_is_floating(this->raw_ptr());
+    }
+
+    void Object::set_send_draw_task_events(bool en) {
+        lv_obj_set_send_draw_task_events(this->raw_ptr(), en);
+    }
+    bool Object::is_send_draw_task_events() const {
+        return lv_obj_is_send_draw_task_events(this->raw_ptr());
+    }
+
+    void Object::set_overflow_visible(bool en) {
+        lv_obj_set_overflow_visible(this->raw_ptr(), en);
+    }
+    bool Object::is_overflow_visible() const {
+        return lv_obj_is_overflow_visible(this->raw_ptr());
+    }
+
+    void Object::set_event_trickle(bool en) {
+        lv_obj_set_event_trickle(this->raw_ptr(), en);
+    }
+    bool Object::is_event_trickle() const {
+        return lv_obj_is_event_trickle(this->raw_ptr());
+    }
+
+    void Object::set_state_trickle(bool en) {
+        lv_obj_set_state_trickle(this->raw_ptr(), en);
+    }
+    bool Object::is_state_trickle() const {
+        return lv_obj_is_state_trickle(this->raw_ptr());
+    }
+
+    void Object::set_radio_button(bool en) {
+        lv_obj_set_radio_button(this->raw_ptr(), en);
+    }
+    bool Object::is_radio_button() const {
+        return lv_obj_is_radio_button(this->raw_ptr());
+    }
+
+    void Object::set_flex_in_new_track(bool en) {
+        lv_obj_set_flex_in_new_track(this->raw_ptr(), en);
+    }
+    bool Object::is_flex_in_new_track() const {
+        return lv_obj_is_flex_in_new_track(this->raw_ptr());
+    }
+
+    void Object::set_alt(bool en) {
+        lv_obj_set_alt(this->raw_ptr(), en);
+    }
+    bool Object::is_alt() const {
+        return lv_obj_is_alt(this->raw_ptr());
+    }
+
+    void Object::set_checked(bool en) {
+        lv_obj_set_checked(this->raw_ptr(), en);
+    }
+    bool Object::is_checked() const {
+        return lv_obj_is_checked(this->raw_ptr());
+    }
+
+    void Object::set_focused(bool en) {
+        lv_obj_set_focused(this->raw_ptr(), en);
+    }
+    bool Object::is_focused() const {
+        return lv_obj_is_focused(this->raw_ptr());
+    }
+
+    void Object::set_focus_key(bool en) {
+        lv_obj_set_focus_key(this->raw_ptr(), en);
+    }
+    bool Object::is_focus_key() const {
+        return lv_obj_is_focus_key(this->raw_ptr());
+    }
+
+    void Object::set_edited(bool en) {
+        lv_obj_set_edited(this->raw_ptr(), en);
+    }
+    bool Object::is_edited() const {
+        return lv_obj_is_edited(this->raw_ptr());
+    }
+
+    void Object::set_hovered(bool en) {
+        lv_obj_set_hovered(this->raw_ptr(), en);
+    }
+    bool Object::is_hovered() const {
+        return lv_obj_is_hovered(this->raw_ptr());
+    }
+
+    void Object::set_pressed(bool en) {
+        lv_obj_set_pressed(this->raw_ptr(), en);
+    }
+    bool Object::is_pressed() const {
+        return lv_obj_is_pressed(this->raw_ptr());
+    }
+
+    void Object::set_scrolled(bool en) {
+        lv_obj_set_scrolled(this->raw_ptr(), en);
+    }
+    bool Object::is_scrolled() const {
+        return lv_obj_is_scrolled(this->raw_ptr());
+    }
+
+    void Object::set_disabled(bool en) {
+        lv_obj_set_disabled(this->raw_ptr(), en);
+    }
+    bool Object::is_disabled() const {
+        return lv_obj_is_disabled(this->raw_ptr());
+    }
+
+    void Object::set_user_flag(uint32_t bit, bool v) {
+        lv_obj_set_user_flag(this->raw_ptr(), bit, v);
+    }
+
+    bool Object::get_user_flag(uint32_t bit) const {
+        return lv_obj_get_user_flag(const_cast<lv_cls_ptr>(this->raw_ptr()), bit);
     }
 
     void Object::set_user_data(const void * arg) {
@@ -179,12 +411,8 @@ namespace lvgl::core {
     }
 
     void Object::add_event_cb(EventCb event_cb, lv_event_code_t filter) {
-        auto f = [](lv_event_t * e) {
-            auto cb = reinterpret_cast<EventCb>(lv_event_get_user_data(e));
-            auto evt = Event(e);
-            cb(evt);
-        };
-        lv_obj_add_event_cb(this->raw_ptr(), f, filter, reinterpret_cast<void*>(event_cb));
+        static_assert(std::is_same_v<EventCb, Event::Cb>);
+        lv_obj_add_event_cb(this->raw_ptr(), Event::dispatch, filter, reinterpret_cast<void*>(event_cb));
     }
 
     void Object::add_event_cb(lv_event_cb_t event_cb, lv_event_code_t filter, void * user_data) {

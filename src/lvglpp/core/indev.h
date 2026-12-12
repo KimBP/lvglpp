@@ -8,6 +8,9 @@
 #include "display.h"
 #include "../misc/timer.h"
 #include "../lv_wrapper.h"
+#include "event.h"
+
+#include <functional>
 
 namespace lvgl::core {
 
@@ -85,6 +88,31 @@ namespace lvgl::core {
          *  \brief Waits until next release event.
          */
         void wait_release();
+
+        /** \fn void add_event_cb(Event::Cb event_cb, lv_event_code_t filter)
+         *  \brief Adds a callback for events sent by the input device, e.g.
+         *  LV_EVENT_PRESSED or LV_EVENT_CLICKED. For these the event
+         *  parameter is the lv_obj_t the device acts on, if any.
+         *  \param event_cb: callback function.
+         *  \param filter: event code the callback is called for.
+         */
+        void add_event_cb(Event::Cb event_cb, lv_event_code_t filter);
+
+        /** \fn void add_event_cb(lv_event_cb_t event_cb, lv_event_code_t filter, void * user_data)
+         *  \brief Adds a C callback for events sent by the input device.
+         *  \param event_cb: callback function.
+         *  \param filter: event code the callback is called for.
+         *  \param user_data: user data passed to the callback.
+         */
+        void add_event_cb(lv_event_cb_t event_cb, lv_event_code_t filter, void * user_data);
+
+        /** \fn static void for_each(const std::function<void(InputDevice &)> & fn)
+         *  \brief Calls a function for every existing input device. The
+         *  devices are not owned, i.e. not deleted with the wrapper given
+         *  to the function.
+         *  \param fn: function to call.
+         */
+        static void for_each(const std::function<void(InputDevice &)> & fn);
 
     };
 

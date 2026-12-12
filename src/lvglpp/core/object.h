@@ -96,32 +96,6 @@ namespace lvgl::core {
 
     public:
 
-        /** \fn void add_flag(lv_obj_flag_t f)
-         *  \brief Sets given flag.
-         *  \param f: OR-ed combination of lv_obj_flag_t values.
-         */
-        void add_flag(lv_obj_flag_t f);
-
-        /** \fn void clear_flag(lv_obj_flag_t f)
-         *  \brief Clears given flag.
-         *  \param f: OR-ed combination of lv_obj_flag_t values.
-         */
-        void clear_flag(lv_obj_flag_t f);
-
-        /** \fn bool has_flag(lv_obj_flag_t f) const
-         *  \brief Tells if object has every given flags set.
-         *  \param f: OR-ed combination of lv_obj_flag_t values.
-         *  \returns true if all flags are set, false otherwise.
-         */
-        bool has_flag(lv_obj_flag_t f) const;
-
-        /** \fn bool has_flag_any(lv_obj_flag_t f) const
-         *  \brief Tells if object has any of the given flags set.
-         *  \param f: OR-ed combination of lv_obj_flag_t values.
-         *  \returns true if any of the given flags is set, false otherwise.
-         */
-        bool has_flag_any(lv_obj_flag_t f) const;
-
         /** \fn void add_state(lv_state_t state)
          *  \brief Adds one or more object states.
          *  \param state: OR-ed combination of lv_state_t values.
@@ -146,6 +120,404 @@ namespace lvgl::core {
          *  \returns true if object has states, false otherwise.
          */
         bool has_state(lv_state_t state) const;
+
+        // Per-flag setters and getters, replacing the generic flag API
+
+        /** \fn void set_hidden(bool en)
+         *  \brief Make the object hidden. (Like it wasn't there at all).
+         *  \param en: true to set, false to clear.
+         */
+        void set_hidden(bool en);
+        /** \fn bool is_hidden() const
+         *  \brief Get whether the object is hidden.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_hidden() const;
+
+        /** \fn void set_clickable(bool en)
+         *  \brief Make the object clickable by the input devices.
+         *  \param en: true to set, false to clear.
+         */
+        void set_clickable(bool en);
+        /** \fn bool is_clickable() const
+         *  \brief Get whether the object is clickable by input devices.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_clickable() const;
+
+        /** \fn void set_click_focusable(bool en)
+         *  \brief Add focused state to the object when clicked.
+         *  \param en: true to set, false to clear.
+         */
+        void set_click_focusable(bool en);
+        /** \fn bool is_click_focusable() const
+         *  \brief Get whether the object gets focused when clicked.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_click_focusable() const;
+
+        /** \fn void set_checkable(bool en)
+         *  \brief Toggle checked state when the object is clicked.
+         *  \param en: true to set, false to clear.
+         */
+        void set_checkable(bool en);
+        /** \fn bool is_checkable() const
+         *  \brief Get whether the object toggles checked state when clicked.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_checkable() const;
+
+        /** \fn void set_scrollable(bool en)
+         *  \brief Make the object scrollable.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scrollable(bool en);
+        /** \fn bool is_scrollable() const
+         *  \brief Get whether the object is scrollable.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scrollable() const;
+
+        /** \fn void set_scroll_elastic(bool en)
+         *  \brief Allow scrolling inside but with slower speed.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_elastic(bool en);
+        /** \fn bool is_scroll_elastic() const
+         *  \brief Get whether elastic scrolling is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_elastic() const;
+
+        /** \fn void set_scroll_momentum(bool en)
+         *  \brief Make the object scroll further when "thrown".
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_momentum(bool en);
+        /** \fn bool is_scroll_momentum() const
+         *  \brief Get whether scroll momentum is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_momentum() const;
+
+        /** \fn void set_scroll_one(bool en)
+         *  \brief Allow scrolling only one snappable child.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_one(bool en);
+        /** \fn bool is_scroll_one() const
+         *  \brief Get whether only one snappable child can be scrolled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_one() const;
+
+        /** \fn void set_scroll_chain(bool en)
+         *  \brief Allow propagating the scrolling in any directions to a parent.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_chain(bool en);
+
+        /** \fn void set_scroll_chain_hor(bool en)
+         *  \brief Allow propagating the horizontal scroll to a parent.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_chain_hor(bool en);
+        /** \fn bool is_scroll_chain_hor() const
+         *  \brief Get whether horizontal scroll chaining is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_chain_hor() const;
+
+        /** \fn void set_scroll_chain_ver(bool en)
+         *  \brief Allow propagating the vertical scroll to a parent.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_chain_ver(bool en);
+        /** \fn bool is_scroll_chain_ver() const
+         *  \brief Get whether vertical scroll chaining is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_chain_ver() const;
+
+        /** \fn void set_scroll_on_focus(bool en)
+         *  \brief Automatically scroll object to make it visible when focused.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_on_focus(bool en);
+        /** \fn bool is_scroll_on_focus() const
+         *  \brief Get whether the object auto-scrolls into view when focused.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_on_focus() const;
+
+        /** \fn void set_scroll_with_arrow(bool en)
+         *  \brief Allow scrolling the focused object with arrow keys.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scroll_with_arrow(bool en);
+        /** \fn bool is_scroll_with_arrow() const
+         *  \brief Get whether the focused object can be scrolled with arrow keys.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scroll_with_arrow() const;
+
+        /** \fn void set_snappable(bool en)
+         *  \brief Allow snapping to this object if scroll snap is enabled on the parent.
+         *  \param en: true to set, false to clear.
+         */
+        void set_snappable(bool en);
+        /** \fn bool is_snappable() const
+         *  \brief Get whether the object is snappable by a scrolling parent.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_snappable() const;
+
+        /** \fn void set_press_lock(bool en)
+         *  \brief Keep the object pressed even if the press slid from the object.
+         *  \param en: true to set, false to clear.
+         */
+        void set_press_lock(bool en);
+        /** \fn bool is_press_lock() const
+         *  \brief Get whether press lock is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_press_lock() const;
+
+        /** \fn void set_event_bubble(bool en)
+         *  \brief Propagate the events to the parent too.
+         *  \param en: true to set, false to clear.
+         */
+        void set_event_bubble(bool en);
+        /** \fn bool is_event_bubble() const
+         *  \brief Get whether events bubble to the parent.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_event_bubble() const;
+
+        /** \fn void set_gesture_bubble(bool en)
+         *  \brief Propagate the gestures to the parent.
+         *  \param en: true to set, false to clear.
+         */
+        void set_gesture_bubble(bool en);
+        /** \fn bool is_gesture_bubble() const
+         *  \brief Get whether gestures bubble to the parent.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_gesture_bubble() const;
+
+        /** \fn void set_adv_hittest(bool en)
+         *  \brief Allow performing more accurate hit test.
+         *  \param en: true to set, false to clear.
+         */
+        void set_adv_hittest(bool en);
+        /** \fn bool is_adv_hittest() const
+         *  \brief Get whether advanced hit testing is enabled.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_adv_hittest() const;
+
+        /** \fn void set_ignore_layout(bool en)
+         *  \brief Make the object not positioned by layouts.
+         *  \param en: true to set, false to clear.
+         */
+        void set_ignore_layout(bool en);
+        /** \fn bool is_ignore_layout() const
+         *  \brief Get whether the object ignores layout positioning.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_ignore_layout() const;
+
+        /** \fn void set_floating(bool en)
+         *  \brief Do not scroll the object when the parent scrolls and ignore layout.
+         *  \param en: true to set, false to clear.
+         */
+        void set_floating(bool en);
+        /** \fn bool is_floating() const
+         *  \brief Get whether the object is floating.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_floating() const;
+
+        /** \fn void set_send_draw_task_events(bool en)
+         *  \brief Send LV_EVENT_DRAW_TASK_ADDED events.
+         *  \param en: true to set, false to clear.
+         */
+        void set_send_draw_task_events(bool en);
+        /** \fn bool is_send_draw_task_events() const
+         *  \brief Get whether draw task events are sent.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_send_draw_task_events() const;
+
+        /** \fn void set_overflow_visible(bool en)
+         *  \brief Do not clip the children to the parent's extended draw size.
+         *  \param en: true to set, false to clear.
+         */
+        void set_overflow_visible(bool en);
+        /** \fn bool is_overflow_visible() const
+         *  \brief Get whether overflow is visible outside the parent.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_overflow_visible() const;
+
+        /** \fn void set_event_trickle(bool en)
+         *  \brief Propagate the events to the children too.
+         *  \param en: true to set, false to clear.
+         */
+        void set_event_trickle(bool en);
+        /** \fn bool is_event_trickle() const
+         *  \brief Get whether events trickle to the children.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_event_trickle() const;
+
+        /** \fn void set_state_trickle(bool en)
+         *  \brief Propagate the states to the children too.
+         *  \param en: true to set, false to clear.
+         */
+        void set_state_trickle(bool en);
+        /** \fn bool is_state_trickle() const
+         *  \brief Get whether states trickle to the children.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_state_trickle() const;
+
+        /** \fn void set_radio_button(bool en)
+         *  \brief Allow only one RADIO_BUTTON sibling to be checked.
+         *  \param en: true to set, false to clear.
+         */
+        void set_radio_button(bool en);
+        /** \fn bool is_radio_button() const
+         *  \brief Get whether the object is a radio button.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_radio_button() const;
+
+        /** \fn void set_flex_in_new_track(bool en)
+         *  \brief Start a new flex track on this item.
+         *  \param en: true to set, false to clear.
+         */
+        void set_flex_in_new_track(bool en);
+        /** \fn bool is_flex_in_new_track() const
+         *  \brief Get whether the widget should be placed in a new flex track.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_flex_in_new_track() const;
+
+        // Per-state setters and getters
+
+        /** \fn void set_alt(bool en)
+         *  \brief Add or remove `LV_STATE_ALT`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_alt(bool en);
+        /** \fn bool is_alt() const
+         *  \brief Get whether the object is in `LV_STATE_ALT`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_alt() const;
+
+        /** \fn void set_checked(bool en)
+         *  \brief Add or remove `LV_STATE_CHECKED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_checked(bool en);
+        /** \fn bool is_checked() const
+         *  \brief Get whether the object is in `LV_STATE_CHECKED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_checked() const;
+
+        /** \fn void set_focused(bool en)
+         *  \brief Add or remove `LV_STATE_FOCUSED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_focused(bool en);
+        /** \fn bool is_focused() const
+         *  \brief Get whether the object is in `LV_STATE_FOCUSED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_focused() const;
+
+        /** \fn void set_focus_key(bool en)
+         *  \brief Add or remove `LV_STATE_FOCUS_KEY`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_focus_key(bool en);
+        /** \fn bool is_focus_key() const
+         *  \brief Get whether the object is in `LV_STATE_FOCUS_KEY`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_focus_key() const;
+
+        /** \fn void set_edited(bool en)
+         *  \brief Add or remove `LV_STATE_EDITED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_edited(bool en);
+        /** \fn bool is_edited() const
+         *  \brief Get whether the object is in `LV_STATE_EDITED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_edited() const;
+
+        /** \fn void set_hovered(bool en)
+         *  \brief Add or remove `LV_STATE_HOVERED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_hovered(bool en);
+        /** \fn bool is_hovered() const
+         *  \brief Get whether the object is in `LV_STATE_HOVERED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_hovered() const;
+
+        /** \fn void set_pressed(bool en)
+         *  \brief Add or remove `LV_STATE_PRESSED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_pressed(bool en);
+        /** \fn bool is_pressed() const
+         *  \brief Get whether the object is in `LV_STATE_PRESSED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_pressed() const;
+
+        /** \fn void set_scrolled(bool en)
+         *  \brief Add or remove `LV_STATE_SCROLLED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_scrolled(bool en);
+        /** \fn bool is_scrolled() const
+         *  \brief Get whether the object is in `LV_STATE_SCROLLED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_scrolled() const;
+
+        /** \fn void set_disabled(bool en)
+         *  \brief Add or remove `LV_STATE_DISABLED`. The other states remain unchanged.
+         *  \param en: true to set, false to clear.
+         */
+        void set_disabled(bool en);
+        /** \fn bool is_disabled() const
+         *  \brief Get whether the object is in `LV_STATE_DISABLED`.
+         *  \returns true if set, false otherwise.
+         */
+        bool is_disabled() const;
+
+        /** \fn void set_user_flag(uint32_t bit, bool v)
+         *  \brief Sets or clears one of the 4 flags free for the user.
+         *  \param bit: index of the user flag (0..3).
+         *  \param v: true to set, false to clear.
+         */
+        void set_user_flag(uint32_t bit, bool v);
+
+        /** \fn bool get_user_flag(uint32_t bit) const
+         *  \brief Gets one of the 4 flags free for the user.
+         *  \param bit: index of the user flag (0..3).
+         *  \returns true if set, false otherwise.
+         */
+        bool get_user_flag(uint32_t bit) const;
 
         /** \fn template<class T> void set_user_data(const T & arg)
          *  \brief Sets user data.
