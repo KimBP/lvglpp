@@ -55,6 +55,24 @@ namespace lvgl::core {
             this->lv_obj = LvPointerType(obj);
         }
 
+        /** \typedef Cb
+         *  \brief Type for event callback function taking an Event.
+         */
+        using Cb = void(*)(Event & e);
+
+        /** \fn static void dispatch(lv_event_t * e)
+         *  \brief LVGL event callback calling the Cb given as user data,
+         *  with the event wrapped in an Event. Register it with the Cb as
+         *  user data, e.g. lv_obj_add_event_cb(obj, Event::dispatch, filter,
+         *  reinterpret_cast<void*>(cb)).
+         *  \param e: LVGL event.
+         */
+        static void dispatch(lv_event_t * e) {
+            auto cb = reinterpret_cast<Cb>(lv_event_get_user_data(e));
+            Event evt(e);
+            cb(evt);
+        }
+
         /** \fn LvPointerType raw_ptr() const
          *  \brief Gives access to the wrapped pointer.
          *  \returns pointer to wrapped instance.
@@ -98,7 +116,7 @@ namespace lvgl::core {
          *  \returns pointer to the event parameter.
          */
         template <class T> T* get_param() const {
-            return reinterpret_cast<T*>(this->lv_obj->param);
+            return static_cast<T*>(lv_event_get_param(this->raw_ptr()));
         }
 
         /** \fn lv_draw_task_t * get_draw_task() const
@@ -113,7 +131,7 @@ namespace lvgl::core {
          *  \returns pointer to user data.
          */
         template <class T> T & get_user_data() const {
-            return reinterpret_cast<T>(*lv_event_get_user_data(const_cast<lv_event_t*>(this->raw_ptr())));
+            return *static_cast<T*>(lv_event_get_user_data(this->raw_ptr()));
         }
         /** \brief Gets user data passed when event was registered with the object.
          *  \returns pointer to user data.
